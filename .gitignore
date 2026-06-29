@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+students.db
+
+# Face Images (optional)
+students/
+
+# Trained Model
+models/
+
+# Temporary files
+temp/
+
+# VS Code
+.vscode/
