@@ -8,14 +8,7 @@ __pycache__/
 # Database
 students.db
 
-# Face Images (optional)
-students/
 
-# Trained Model
-models/
-
-# Temporary files
-temp/
 
 # VS Code
 .vscode/
