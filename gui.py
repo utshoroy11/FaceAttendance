@@ -9,6 +9,12 @@ import customtkinter as ctk
 from datetime import datetime
 
 from config import *
+from pages.dashboard import DashboardPage
+from pages.register_page import RegisterPage
+from pages.trainer_page import TrainerPage
+from pages.attendance_page import AttendancePage
+from pages.records_page import RecordsPage
+from pages.settings_page import SettingsPage
 
 ctk.set_appearance_mode(THEME)
 ctk.set_default_color_theme(COLOR_THEME)
@@ -207,9 +213,7 @@ class MainGUI(ctk.CTk):
 
     def create_dashboard(self):
 
-        self.page_container = ctk.CTkFrame(
-            self.main_frame
-        )
+        self.page_container = ctk.CTkFrame(self.main_frame)
 
         self.page_container.grid(
             row=1,
@@ -219,67 +223,27 @@ class MainGUI(ctk.CTk):
             pady=20
         )
 
-        self.page_container.grid_rowconfigure(
-            0,
-            weight=1
-        )
-
-        self.page_container.grid_columnconfigure(
-            0,
-            weight=1
-        )
+        self.page_container.grid_rowconfigure(0, weight=1)
+        self.page_container.grid_columnconfigure(0, weight=1)
 
         self.pages = {}
 
-        page_names = [
+        self.pages["Dashboard"] = DashboardPage(self.page_container)
+        self.pages["Register Student"] = RegisterPage(self.page_container)
+        self.pages["Train Model"] = TrainerPage(self.page_container)
+        self.pages["Attendance"] = AttendancePage(self.page_container)
+        self.pages["Records"] = RecordsPage(self.page_container)
+        self.pages["Settings"] = SettingsPage(self.page_container)
 
-            "Dashboard",
+        for page in self.pages.values():
 
-            "Register Student",
-
-            "Train Model",
-
-            "Attendance",
-
-            "Records",
-
-            "Settings"
-
-        ]
-
-        for name in page_names:
-
-            frame = ctk.CTkFrame(
-                self.page_container
-            )
-
-            frame.grid(
+            page.grid(
                 row=0,
                 column=0,
                 sticky="nsew"
             )
 
-            title = ctk.CTkLabel(
-                frame,
-                text=name,
-                font=(FONT,28,"bold")
-            )
-
-            title.pack(
-                pady=40
-            )
-
-            info = ctk.CTkLabel(
-                frame,
-                text=f"{name} Page"
-            )
-
-            info.pack()
-
-            self.pages[name] = frame
-
         self.show_page("Dashboard")
-
 
 
     # =================================================
